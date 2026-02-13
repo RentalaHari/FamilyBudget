@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link th:rel="stylesheet"
+	th:href="@{/webjars/bootstrap/4.5.0/css/bootstrap.css}" />
+<link th:rel="stylesheet"
+	th:href="@{webjars/bootstrap/4.5.0/css/bootstrap.min.css} " />
+<link th:rel="stylesheet"
+	th:href="@{webjars/font-awesome/5.14.0/css/all.css} " />
+<link rel="stylesheet" th:href="@{/css/headder.css}"></link>
+
+<title>Family Expense</title>
+</head>
+
+<!-- <script type="text/javascript" src="/bootstrap/4.5.0/css/bootstrap.css"></script> -->
+<body>
+	<!-- Header Section -->
+	<header>
+		<div class="head1">Hari Rentala</div>
+		<div class="head2">The Application Developer For Business</div>
+	</header>
+	<!-- <div w3-include-html="/headder.html"></div> -->
+	<div id="includedContent"></div>
+
+	<!-- Menu Navigation Bar -->
+	<div class="menu">
+		<a href="#home">Home</a> <a href="#news">Stock</a> <a
+			href="#notification">Billing</a>
+		<div class="menu-log">
+			<a href="#" th:href="@{/}"><i class="fa fa-sign-out"
+				aria-hidden="true"></i>Sign Out </a>
+		</div>
+	</div>
+
+	<!-- Body section -->
+	<div class="body_sec">
+		<!-- <div class="dropdown" style="float: left;">
+			<button class="dropbtn">Stock</button>
+			<div class="dropdown-content" style="left: 0;">
+				<a href="#" th:href="@{/addItemScreen}">Add On Stock</a> <a href="#"
+					th:href="@{/resultItem}">Keep Track Of </a> <a href="#">Link 3</a>
+			</div>
+		</div> -->
+
+		<section id="Content">
+
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12 mt-5">
+						<form action="#" th:action="@{addExpenseItemSave}"
+							th:object="${dailyExpenseDetails}" method="post">
+							<div class="form-group">
+								<div class="row">
+									<div class="col-lg-2">
+										<label for="itemName">Item Name</label>
+									</div>
+									<div class="col-md-4">
+										<div class="input-group">
+											<input type="text" class="form-control" id="itemName"
+												autocomplete="off" th:field="*{itemName}" />
+											<!-- <p class="alert alert-danger"
+												th:if="${#fields.hasErrors('itemName')}"
+												th:errors="*{itemName}" /> -->
+
+										</div>
+									</div>
+									<div class="col-md-4">
+									<p class="alert alert-danger"
+												th:if="${#fields.hasErrors('itemName')}"
+												th:errors="*{itemName}" />
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-2 mt-2">
+										<label for="itemPrice">Item Price</label>
+									</div>
+									<div class="col-md-4 mt-2">
+										<div class="input-group">
+											<input type="text" class="form-control" id="itemPrice"
+												autocomplete="off" th:field="*{itemPrice}" />
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-lg-2 mt-2">
+										<label for="itemType">Item Type</label>
+									</div>
+									<!-- <div class="col-md-4 mt-2">
+										<div class="input-group">
+											<input type="text" class="form-control" id="itemType"
+												autocomplete="off" th:field="*{itemType}" />
+										</div>
+									</div>
+								</div> -->
+
+									<div class="col-md-4 mt-2">
+										<div class="input-group">
+											<select th:field="*{itemType}" id="itemType"
+												class="form-control">
+												<option th:value="'none'" th:text="Select"></option>
+												<option th:value="'Per-Kg'" th:text="Per-Kg"></option>
+												<option th:value="'Meter'" th:text="Meter"></option>
+												<option th:value="'Leter'" th:text="Liter"></option>
+												<option th:value="'Pack'" th:text="Pack"></option>
+												<option th:value="'Each'" th:text="Each"></option>
+												<option th:value="'100-Grams'" th:text="100-Grams"></option>
+												<option th:value="'200-Grams'" th:text="200-Grams"></option>
+												<option th:value="'500-Grams'" th:text="500-Grams"></option>
+											</select>
+
+										</div>
+										
+										
+									</div>
+									<div class="col-md-4">
+									<p class="alert alert-danger"
+												th:if="${#fields.hasErrors('itemType')}"
+												th:errors="*{itemType}" />
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-lg-2 mt-2">
+										<label for="itemInstock">Item In Stock</label>
+									</div>
+									<div class="col-md-4 mt-2">
+										<div class="input-group">
+											<input type="text" class="form-control" id="itemInstock"
+												autocomplete="off" th:field="*{itemInstock}" />
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group" align="center">
+								<button class="btn btn-primary" type="submit">Add Item</button>
+								<button class="btn btn-primary" type="reset">Cancel</button>
+							</div>
+						</form>
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 mt-5">
+						<!-- <form action="#" th:action="@{userDetails}"
+					th:object="${userResult}" method="post"> -->
+						<div th:if="${not #lists.isEmpty(stockResult)}">
+
+							<div class="form-group">
+								<table border="1">
+									<tr align="center">
+										<td width="75px"><b><label for="itemId">Stock
+													Id</label></b></td>
+										<td width="400px"><b><label for="itemName">Item
+													Name</label></b></td>
+										<td width="130px"><b><label for="itemPrice">Price</label></b></td>
+										<td width="130px"><b><label for="itemType">Type</label></b></td>
+										<td width="130px"><b><label for="itemInstock">In
+													Stock</label></b></td>
+
+										<!-- <td width="15px"><b><label for="Edit">Edit</label></b></td> -->
+										<td width="15px"><b><label for="Delete">Delete</label></b></td>
+									</tr>
+
+									<tr th:each="itm : ${stockResult}">
+										<td align="center" th:text="${itm.itemId}"></td>
+										<td th:text="${itm.itemName}"></td>
+										<td th:text="${itm.itemPrice}"></td>
+										<td th:text="${itm.itemType}"></td>
+										<td th:text="${itm.itemInstock}"></td>
+
+										<!-- <td align="center">
+											<form action="#" th:action="@{UpdateItem}"
+												th:object="${updateItem}" method="post">
+												<input th:type="hidden" th:name="itemId"
+													th:value="${itm.itemId}" />
+												<button type="submit" class="btn btn-info">
+													<i class="fa fa-info" aria-hidden="true"></i>
+												</button>
+											</form>
+
+										</td> -->
+
+										<td align="center">
+											<form action="#" th:action="@{deleteById}"
+												th:object="${delStockId}" method="post">
+												<input th:type="hidden" th:name="itemId"
+													th:value="${itm.itemId}" />
+												<button type="submit" class="btn btn-danger">
+													<i class="fa fa-trash" aria-hidden="true"></i>
+												</button>
+											</form>
+										</td>
+									</tr>
+
+								</table>
+
+
+							</div>
+						</div>
+						<div>
+						Total No. Pages :  [[${totalPages}]]  And Total No. Records: [[${totalElements}]]
+						</div>
+						<span th:>
+						
+						</span>
+						<div class="form-group">
+							<a href="#" th:href="@{/}">Login</a>
+
+						</div>
+
+						<!-- </form> -->
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+
+	<!-- Footer Section -->
+	<!-- 	<footer>Footer Section</footer>  -->
+
+	<script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+	<script th:src="@{/webjars/popper.js/1.16.0/umd/popper.min.js}"></script>
+	<script th:src="@{/webjars/bootstrap/4.5.0/js/bootstrap.min.js}"></script>
+	<script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+
+</body>
+</html>

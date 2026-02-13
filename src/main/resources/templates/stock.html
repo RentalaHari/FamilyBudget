@@ -1,0 +1,142 @@
+<!DOCTYPE html> 
+<html xmlns:th="https://www.thymeleaf.org"> 
+<head> 
+	<title>Page Layout</title> 
+	<style>
+		.head1 {
+			font-size: 40px;
+			color: #009900;
+			font-weight: bold;
+		} 
+		.head1 { 
+			font-size:40px; 
+			color:#009900; 
+			font-weight:bold; 
+		} 
+		.head2 { 
+			font-size:17px; 
+			margin-left:10px; 
+			margin-bottom:15px; 
+		} 
+		body { 
+			margin: 0 auto; 
+			background-position:center; 
+			background-size: contain; 
+		} 
+	
+		.menu { 
+			position: sticky; 
+			top: 0; 
+			background-color: #009900; 
+			padding:10px 0px 10px 0px; 
+			color:white; 
+			margin: 0 auto; 
+			overflow: hidden; 
+		} 
+		.menu a { 
+			float: left; 
+			color: white; 
+			text-align: center; 
+			padding: 14px 16px; 
+			text-decoration: none; 
+			font-size: 20px; 
+		} 
+		.menu-log { 
+			right: auto; 
+			float: right; 
+		} 
+		footer { 
+			width: 100%; 
+			bottom: 0px; 
+			background-color: #000; 
+			color: #fff; 
+			position: absolute; 
+			padding-top:20px; 
+			padding-bottom:50px; 
+			text-align:center; 
+			font-size:30px; 
+			font-weight:bold; 
+		} 
+		.body_sec { 
+			margin-left:20px; 
+		} 
+	</style> 
+</head> 
+
+<body> 
+	
+	<!-- Header Section -->
+	<header> 
+		<div class="head1"> Hari Rentala</div> 
+		<div class="head2">The Application Developer For Business</div> 
+	</header>
+	<!-- <div w3-include-html="/headder.html"></div> -->
+	<div id="includedContent"></div>
+	
+	<!-- Menu Navigation Bar -->
+	<div class="menu"> 
+		<a href="#" th:href="@{userRegister}">Register</a>
+		<a href="#" th:href="" >Home</a> 
+		<a href="#news">Stock</a> 
+		<a href="#notification">Billing</a> 
+		<div class="menu-log"> 
+			<a href="#" th:href="@{/}"><i class="fa fa-sign-out" aria-hidden="true"></i>Sign Out
+</a> 
+		</div> 
+	</div> 
+	
+	<!-- Body section -->
+	<div class = "body_sec"> 
+	
+	
+	
+		<section id="Content"> 
+			<h3>Content section</h3> 
+		</section> 
+	</div> 
+	
+	<!-- Footer Section -->
+	<footer>Footer Section</footer> 
+</body> 
+<script th:src="@{/webjars/jquery/3.5.1/jquery.js}"></script>
+
+
+    <script> 
+    $(function(){
+      $("#includedContent").load("headder.html"); 
+    });
+    </script> 
+	
+	
+
+<!-- <script>
+includeHTML();
+function includeHTML() {
+  var z, i, elmnt, file, xhttp;
+  /* Loop through a collection of all HTML elements: */
+  z = document.getElementsByTagName("*");
+  for (i = 0; i < z.length; i++) {
+    elmnt = z[i];
+    /*search for elements with a certain atrribute:*/
+    file = elmnt.getAttribute("w3-include-html");
+    if (file) {
+      /* Make an HTTP request using the attribute value as the file name: */
+      xhttp = new XMLHttpRequest();
+      xhttp.onreadystatechange = function() {
+        if (this.readyState == 4) {
+          if (this.status == 200) {elmnt.innerHTML = this.responseText;}
+          if (this.status == 404) {elmnt.innerHTML = "Page not found.";}
+          /* Remove the attribute, and call this function once more: */
+          elmnt.removeAttribute("w3-include-html");
+          includeHTML();
+        }
+      }
+      xhttp.open("GET", file, true);
+      xhttp.send();
+      /* Exit the function: */
+      return;
+    }
+  }
+}
+</script> -->	
+</html>			 
